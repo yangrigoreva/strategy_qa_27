@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Стратегия 2027+ — Shift-Left + AI</title>
+  <meta name="description" content="QA-стратегия отдела на 2027+: переход от QC к QA, Shift-Left и внедрение AI-агентов в процесс тестирования." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <!-- SVG: stylized QA arrow going left -->
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <circle cx="15" cy="15" r="13" stroke="var(--color-primary)" stroke-width="1.5"/>
+          <path d="M18 10L12 15L18 20" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="15" r="2" fill="var(--color-accent)"/>
+        </svg>
+        <span>QA <span class="accent">Стратегия</span> 2027+</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="#problem" class="nav__link">Проблемы</a>
+        <a href="#vision" class="nav__link">Видение</a>
+        <a href="#roles" class="nav__link">Роли</a>
+        <a href="#flow" class="nav__link">Новый флоу</a>
+        <a href="#ai" class="nav__link">AI-агенты</a>
+        <a href="#metrics" class="nav__link">Метрики</a>
+      </nav>
+      <div class="header__right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__eyebrow">
+          <span class="pill pill--primary">QA AI в БГ</span>
+          <span class="pill pill--muted">2027+</span>
+        </div>
+        <h1 class="hero__title">От QC к QA.<br>От реактивного<br>к <span class="accent">проактивному</span>.</h1>
+        <p class="hero__lead">Стратегия перехода на Shift-Left тестирование с встроенными AI-агентами. Качество — не тех. долг команды, а атрибут каждого этапа разработки.</p>
+        <div class="hero__pillars">
+          <div class="pillar">
+            <div class="pillar__icon">←</div>
+            <div class="pillar__label">Shift-Left</div>
+          </div>
+          <div class="pillar__sep">+</div>
+          <div class="pillar">
+            <div class="pillar__icon">🤖</div>
+            <div class="pillar__label">AI-агенты</div>
+          </div>
+          <div class="pillar__sep">+</div>
+          <div class="pillar">
+            <div class="pillar__icon">📐</div>
+            <div class="pillar__label">Risk-Based QA</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- ══════════════ СЕЙЧАС vs БУДЕТ ══════════════ -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section__tag">01 / Диагностика</div>
+        <h2 class="section__title">Как есть сейчас — и почему это не работает</h2>
+        <div class="compare-grid">
+          <!-- NOW -->
+          <div class="compare-side compare-side--now">
+            <div class="compare-side__label">
+              <span class="skull">💀</span> Сейчас
+            </div>
+            <div class="flow-strip">
+              <div class="flow-node flow-node--yellow">Задача<br><span class="flow-node__sub">(нет описания/ неясные требования)</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--yellow">Планирование</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--yellow">Проработка<br><span class="flow-node__sub">(непредсказуемое качество)</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--yellow">Написание кода</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--red">Тестирование<br><span class="flow-node__sub">QC: узкое горлышко</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--yellow">Релиз</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node flow-node--yellow">Пострелиз</div>
+            </div>
+
+            <div class="problems-grid">
+              <div class="problem-card">
+                <div class="problem-card__title">Роль QA</div>
+                <p>Не участвует в планировании. Не понимает, что будет тестировать. Постфактум.</p>
+              </div>
+              <div class="problem-card">
+                <div class="problem-card__title">Требования</div>
+                <p>Продакт приносит идеи без чётких критериев успеха, граней и дизайна.</p>
+              </div>
+              <div class="problem-card">
+                <div class="problem-card__title">Проработка</div>
+                <p>Разработка начинает прогнозировать «в вакууме», не сравнивая с IU. Тестирование на оценки не влияет.</p>
+              </div>
+              <div class="problem-card">
+                <div class="problem-card__title">Тестирование</div>
+                <p>QA — «тестировать всё». Выполняет ручной регресс по общим чек-листам. Задачи воспроизводятся вручную.</p>
+              </div>
+              <div class="problem-card problem-card--big">
+                <div class="problem-card__title">Тех. долг — написание автотестов</div>
+                <p>Нет времени писать автотесты, нет количественных метрик подтверждающих профит. Нет прямого ответа «сколько нужно QA».</p>
+              </div>
+              <div class="problem-card">
+                <div class="problem-card__title">Релиз</div>
+                <p>Становится тем самым «горлышком»: всё что не было релизов — ждёт ручной проверки.</p>
+              </div>
+            </div>
+
+            <div class="root-causes">
+              <div class="root-causes__title">Основные проблемы:</div>
+              <div class="root-causes__grid">
+                <div class="rc-card">
+                  <strong>Формальное участие</strong>
+                  <p>QA присутствует на встречах, но не чинит инструменты, чтобы активно влиять. Всё начато, QA записи прочитать рады.</p>
+                </div>
+                <div class="rc-card">
+                  <strong>«Отсутствие Definition of Done»</strong>
+                  <p>Нет чёткого, обязательного для всех списка DoD. Ни продакт, ни разработка не считают задачу готовой к тестированию.</p>
+                </div>
+                <div class="rc-card">
+                  <strong>Ручное тестирование преобладает</strong>
+                  <p>QA проводит ручное тестирование. Решения в помощи. Или QA... а не надо просто занимает автоматизацией.</p>
+                </div>
+                <div class="rc-card">
+                  <strong>Отсутствие критериев</strong>
+                  <p>QA не даёт оценки доверия — нет метрик качества по этапам тестирования.</p>
+                </div>
+                <div class="rc-card">
+                  <strong>Сломанные приоритеты</strong>
+                  <p>Команда даёт потенциальные решения, несущие другие проблемы, нет фокуса на развитие продукта.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ VISION / КАК БУДЕТ ══════════════ -->
+    <section class="section section--alt" id="vision">
+      <div class="container">
+        <div class="section__tag">02 / Видение</div>
+        <h2 class="section__title">Целевое состояние: как будет</h2>
+        <p class="section__desc">Shift-Left: QA входит в процесс на этапе задачи, а не после написания кода.</p>
+
+        <div class="new-flow">
+          <div class="new-flow__stages">
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--yellow">Задача</div>
+              <div class="stage-qa stage-qa--green">Роль QA: Активный участник. Формулирует критерии приёмки и выявляет риски до начала работ.</div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--yellow">Планирование</div>
+              <div class="stage-qa stage-qa--green">Роль QA: Менеджер рисков с реальными полномочиями.</div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--yellow">Разработка</div>
+              <div class="stage-qa stage-qa--blue">Решение: Использование стандартных эксплоит/конфигов для безопасного итеративного развития. Автоматически новые чек-листы — первая очередь.</div>
+              <div class="stage-qa stage-qa--green" style="margin-top:6px">Тройс тестирования: сессии с командой.</div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--yellow">Тестирование</div>
+              <div class="stage-qa stage-qa--green">Роль QA: Поставщик данных для автоматизаторов. Данные гейты на основе рисков.</div>
+              <div class="stage-qa stage-qa--blue" style="margin-top:6px">Решение: Передаёт параметры — в среде тестирования.</div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--red">Релиз</div>
+              <div class="stage-qa stage-qa--green">Автотесты зелёные, SR не падает.</div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+            <div class="new-flow__stage">
+              <div class="stage-node stage-node--yellow">Пострелиз</div>
+              <div class="stage-qa stage-qa--green">Роль QA: Аналитик и оптимизатор процессов. Разбор инцидентов и анализ метрик эффективности.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vision-cards">
+          <div class="vision-card">
+            <div class="vision-card__num">01</div>
+            <h3>QC → QA</h3>
+            <p>Переход от «контроля качества на выходе» к «управлению качеством на каждом этапе». QA влияет на архитектуру, требования и процессы.</p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card__num">02</div>
+            <h3>Реактивный → Проактивный</h3>
+            <p>QA не ждёт баги — предотвращает их. Участие в grooming, DoD, risk-оценки до старта разработки.</p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card__num">03</div>
+            <h3>Shift to Left</h3>
+            <p>Тестирование начинается с требований. Понимание состояния качества на каждом этапе, не только перед релизом.</p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card__num">04</div>
+            <h3>Команда отвечает за качество</h3>
+            <p>Атрибуты качества перестают быть тех. долгом — каждый отвечает за качество своего этапа.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ РОЛИ ══════════════ -->
+    <section class="section" id="roles">
+      <div class="container">
+        <div class="section__tag">03 / Роли</div>
+        <h2 class="section__title">Новые роли QA в команде</h2>
+        <div class="roles-grid">
+          <div class="role-card">
+            <div class="role-card__phase">Задача / Планирование</div>
+            <div class="role-card__title">Активный участник</div>
+            <ul>
+              <li>Формулирует критерии приёмки</li>
+              <li>Выявляет риски до старта работ</li>
+              <li>Участвует в дизайн-ревью</li>
+              <li>Влияет на оценку сложности</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-card__phase">Планирование</div>
+            <div class="role-card__title">Менеджер рисков</div>
+            <ul>
+              <li>Реальные полномочия блокировать</li>
+              <li>Risk-матрица по задачам</li>
+              <li>Определяет глубину тестирования</li>
+              <li>Согласует Definition of Done</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-card__phase">Разработка → Тестирование</div>
+            <div class="role-card__title">Поставщик данных</div>
+            <ul>
+              <li>Данные гейты на основе рисков</li>
+              <li>Передаёт параметры в среду тестирования</li>
+              <li>Взвешенные решения по автоматизации</li>
+              <li>Обеспечивает данные для автоматизаторов</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-card__phase">Пострелиз</div>
+            <div class="role-card__title">Аналитик процессов</div>
+            <ul>
+              <li>Разбор инцидентов (постмортем)</li>
+              <li>Анализ метрик эффективности</li>
+              <li>Системный анализ и оптимизация</li>
+              <li>Формирует план мониторинга</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reflections">
+          <div class="section__tag" style="margin-top: var(--space-12);">Открытые вопросы</div>
+          <div class="reflections__grid">
+            <div class="reflection-card">Пока нет количественных метрик, подтверждающих профит. Есть гипотезы, как можно посчитать.</div>
+            <div class="reflection-card">Ничего не говорим про КПБ, пока в процессе размышлений.</div>
+            <div class="reflection-card">Нет понимания, как одна команда отдельных QA может фокусироваться на качестве продукта.</div>
+            <div class="reflection-card reflection-card--hl">Нет прямого ответа на вопрос: почему нам нужно текущее количество QA?</div>
+            <div class="reflection-card">Сравнить с разработкой, менеджментом и тд — может влиять друг на друга.</div>
+            <div class="reflection-card">Микрофронтенд?</div>
+            <div class="reflection-card">ML-модели, которые подсвечивают проблемы?</div>
+            <div class="reflection-card">Референс-антиробот?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ AI FLOW ══════════════ -->
+    <section class="section section--alt" id="ai">
+      <div class="container">
+        <div class="section__tag">04 / AI-интеграция</div>
+        <h2 class="section__title">AI-агенты в процессе тестирования</h2>
+        <p class="section__desc">Будет v2: финальная целевая картина с полной автоматизацией ключевых этапов.</p>
+
+        <!-- AI Flow diagram -->
+        <div class="ai-flow">
+          <div class="ai-flow__main">
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--yellow">Задача</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--green">100% задач имеют описание</div>
+                <div class="agent-chip agent-chip--blue">Аркадия источника правды</div>
+                <div class="agent-chip agent-chip--blue">Тест-кейсы живут в Аркадии</div>
+              </div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--yellow">Проработка</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--green">Память документации обеспечивает качественные прогнозы</div>
+                <div class="agent-chip agent-chip--blue">Человек начинает процесс и контролирует результат</div>
+                <div class="agent-chip agent-chip--yellow">Набор агентов (судей) для ревью документации</div>
+                <div class="agent-chip agent-chip--yellow">AI ассистент. В работе у команды Еды</div>
+              </div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--yellow">Написание кода</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--red">QC: контроль создания артефактов, обсуждение, исправление</div>
+                <div class="agent-chip agent-chip--yellow">Агент для кода</div>
+                <div class="agent-chip agent-chip--yellow">Агент для Unit тестов</div>
+                <div class="agent-chip agent-chip--yellow">Агент для артефактов</div>
+                <div class="agent-chip agent-chip--yellow">Агент для моков</div>
+                <div class="agent-chip agent-chip--blue">Мышь: Драфт тест-кейсов / Чек-лист</div>
+                <div class="agent-chip agent-chip--blue">AI сбор артефактов для 3Amigos</div>
+                <div class="agent-chip agent-chip--blue">Судьи для проверки документации (достаточность)</div>
+              </div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--yellow">Ревью кода / артефактов</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--red">QC: контроль выполнения, исправление</div>
+                <div class="agent-chip agent-chip--green">Больше контекста — лучше работают агенты — выше качество</div>
+                <div class="agent-chip agent-chip--yellow">AI раннеры тестов</div>
+                <div class="agent-chip agent-chip--yellow">Нейроревьюер</div>
+                <div class="agent-chip agent-chip--blue">Финальное ревью кода и документации человеком</div>
+              </div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--yellow">Тестирование</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--red">QC: автотесты зелёные, SR не падает, покрытие автотестов не падает</div>
+                <div class="agent-chip agent-chip--green">Меньше ручного тестирования, больше контроля результата</div>
+                <div class="agent-chip agent-chip--yellow">AI раннеры тестов</div>
+                <div class="agent-chip agent-chip--yellow">AI ассистент QA</div>
+                <div class="agent-chip agent-chip--blue">Корнер-кейсы + исследовательское тестирование вручную</div>
+                <div class="agent-chip agent-chip--blue">Контроль результатов прошлых этапов</div>
+              </div>
+            </div>
+            <div class="flow-arrow flow-arrow--lg">→</div>
+
+            <div class="ai-stage">
+              <div class="ai-stage__node stage-node--red">Мерж</div>
+              <div class="ai-stage__agents">
+                <div class="agent-chip agent-chip--green">Понимание качества кода</div>
+                <div class="agent-chip agent-chip--yellow">AI импакт анализ</div>
+                <div class="agent-chip agent-chip--blue">Отчёт о результатах</div>
+                <div class="agent-chip agent-chip--blue">Создание автоматизированных ранов</div>
+                <div class="agent-chip agent-chip--blue">Создание ручных ранов</div>
+                <div class="agent-chip agent-chip--blue">Апдейт драфтов тест-кейсов с учётом имеющихся (автокит)</div>
+                <div class="agent-chip agent-chip--blue">Автохил упавших автотестов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Tools -->
+        <div class="ai-tools">
+          <div class="ai-tools__col">
+            <div class="ai-tools__title">Инструменты будущего</div>
+            <div class="ai-tool-list">
+              <div class="ai-tool">AI ассистент отвечающий за документацию</div>
+              <div class="ai-tool">Набор судей оценивающих документацию</div>
+              <div class="ai-tool">Агент заточенный под Unit тесты</div>
+              <div class="ai-tool">Тулза генерирующая тестовые артефакты (чеклисты, тест-кейсы…)</div>
+              <div class="ai-tool">Нейроревьюеры для кода (продуктовый код, unit тесты, автотесты)</div>
+              <div class="ai-tool">Агент чинящий автотесты</div>
+              <div class="ai-tool">Тулза прогоняющая тесты</div>
+              <div class="ai-tool ai-tool--hl">AI ассистент QA</div>
+              <div class="ai-tool ai-tool--hl">AI ассистент Duty</div>
+            </div>
+          </div>
+          <div class="ai-tools__col">
+            <div class="ai-tools__title">Инструменты сейчас</div>
+            <div class="ai-tool-list">
+              <div class="ai-tool">Генерация чеклистов и тест-кейсов — Мышь</div>
+              <div class="ai-tool">Раннеры тестов — Alst, AI-генерация мобильных автотестов Eды, Flare…</div>
+              <div class="ai-tool">Инструменты похожи но с принципиальными различиями</div>
+              <div class="ai-tool">Агенты/Скиллы для автотестов — в каждой команде какая-то своя реализация</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- v1 flow context -->
+        <div class="v1-context">
+          <div class="v1-context__title">Будет v1 → v2: ключевые узлы</div>
+          <div class="v1-nodes">
+            <div class="v1-node">
+              <div class="v1-node__title">Спека</div>
+              <p>Memory bank, knowledge graph, возможно RAG по проектам. Проще реализовать импакт-анализ. Генерация на первых шагах.</p>
+            </div>
+            <div class="v1-node">
+              <div class="v1-node__title">AI Импакт-анализ</div>
+              <p>Ревью ТК: Судья + человек. Боты могут дебажить баги. Набор скиллов и правил для генерации автотестов.</p>
+            </div>
+            <div class="v1-node v1-node--highlight">
+              <div class="v1-node__title">AI дежурный из лавки</div>
+              <p>Что-то что пишет UI тесты. Что-то что пишет Unit тесты. Агент автономно дежурит и исправляет упавшие автотесты.</p>
+            </div>
+            <div class="v1-node">
+              <div class="v1-node__title">Скилл для Unit тестов</div>
+              <p>Нейроревьюер с расширенным контекстом. Миграция с ТМС в Аркадию (инико хорошо).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ МЕТРИКИ ══════════════ -->
+    <section class="section" id="metrics">
+      <div class="container">
+        <div class="section__tag">05 / Метрики</div>
+        <h2 class="section__title">Влияние на метрики</h2>
+        <p class="section__desc">Ожидаемый эффект от внедрения AI-агентов и Shift-Left.</p>
+        <div class="metrics-grid">
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">ZBP/NBP</div>
+            <div class="metric-card__trend">↓</div>
+            <p>Сокращение бэклога за счёт агента чинящего баги.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">ZSP</div>
+            <div class="metric-card__trend">↓ ~90%</div>
+            <p>За счёт автоматизированных прогонов сократится минимум до 90%.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__name">ZMR</div>
+            <div class="metric-card__trend">?</div>
+            <p>Думаю, что должна сократиться до 90%. Сокращения не будет казаться.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">Crash rate</div>
+            <div class="metric-card__trend">99.96%+</div>
+            <p>Помогает держать стабильно 99.96%+. Инструменты не влияют — ускоряет дефект рейт за счёт полноты покрытия и стабильных прогонов.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">MTTR</div>
+            <div class="metric-card__trend">↓</div>
+            <p>Mean Time To Repair — инструменты не влияют напрямую, но ускоряют цикл фидбека.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">SR автотестов</div>
+            <div class="metric-card__trend">→ 100%</div>
+            <p>Автотесты поддерживают стабильность. Покрытие автотестов — должно приближаться к 100%.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">TTM (релиза)</div>
+            <div class="metric-card__trend">↓</div>
+            <p>Сокращается за счёт ускорения цикла тестирования.</p>
+          </div>
+          <div class="metric-card metric-card--up">
+            <div class="metric-card__name">SLA</div>
+            <div class="metric-card__trend">↓</div>
+            <p>Сокращается благодаря более быстрому обнаружению и исправлению проблем.</p>
+          </div>
+          <div class="metric-card metric-card--warn">
+            <div class="metric-card__name">Escaped Defect Rate</div>
+            <div class="metric-card__trend">↓↓</div>
+            <p>Должна сократиться за счёт полноты покрытия и стабильных прогонов.</p>
+          </div>
+        </div>
+
+        <div class="metric-note">
+          Любое отклонение в сторону ухудшения должно разбираться и разрабатываться экшен поинты по улучшению. Если метрика не улучшается — от инструмента отказываемся.
+        </div>
+
+        <!-- Итог -->
+        <div class="outcome">
+          <div class="outcome__title">Описанный флоу позволит перейти на качественно новый уровень:</div>
+          <div class="outcome__items">
+            <div class="outcome__item">
+              <span class="outcome__icon">←</span>
+              <span>Перейти от QC к QA</span>
+            </div>
+            <div class="outcome__item">
+              <span class="outcome__icon">←</span>
+              <span>Shift to Left</span>
+            </div>
+            <div class="outcome__item">
+              <span class="outcome__icon">🔄</span>
+              <span>Переход от реактивного к проактивному</span>
+            </div>
+            <div class="outcome__item">
+              <span class="outcome__icon">📊</span>
+              <span>Понимать состояние качества до этапа тестирования</span>
+            </div>
+            <div class="outcome__item">
+              <span class="outcome__icon">🤖</span>
+              <span>Сокращение ручного труда — повышение capacity команды</span>
+            </div>
+            <div class="outcome__item">
+              <span class="outcome__icon">✅</span>
+              <span>Атрибуты качества перестают быть тех. долгом — каждый отвечает за своё</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo">QA <span class="accent">Стратегия</span> 2027+</span>
+      <span class="footer__note">QA AI в БГ · Shift-Left · Будет v2</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
